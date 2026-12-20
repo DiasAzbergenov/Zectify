@@ -1,6 +1,6 @@
 # Separate zecd testnet wallets on Linux or WSL
 
-These are setup instructions for the live test. The example configurations have passed TOML and simulated HTTP checks only. No real wallet has been initialized by this checkout.
+These are setup instructions for reproducing the live test. The [confirmed testnet run](../testnet-evidence.md) used these role configurations with a local network proxy for the workspace and separately initialized wallets.
 
 ## Open Ubuntu and prepare Python
 

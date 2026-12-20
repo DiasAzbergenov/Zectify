@@ -122,7 +122,7 @@ Zectify addresses a handoff problem. A reviewer needs to know whether the specif
 
 **Credit.** The existing SpecGuard AI audit engine at `4d483275b95d9a771500a327fc71068b3050ea77` supplies document ingestion, evidence, analysis, JSON export and the original web interface. For Zectify we added the versioned commitment, local checks, zecd wallet integration, explicit testnet registration, receipt tracking, independent memo verification and tamper tests. Codex assisted substantially with implementation and testing.
 
-**Evidence to collect before submission.** Record a real testnet TXID and broadcast time, independent wallet confirmation count, exact memo match and both tamper rejections. Keep the opening, credentials and raw wallet responses private. Record the final reviewed commit separately. The existing engine hash above identifies the baseline only. No live result should be claimed from the simulated tests.
+**Live evidence.** See [the confirmed testnet transaction](testnet-evidence.md), recipient wallet observation and both tamper rejections. The same operator controlled both wallets. Keep the opening, credentials and raw wallet responses private. Record the final reviewed commit separately. The existing engine hash above identifies the baseline only. No live result should be claimed from the simulated tests.
 
 ### Three-minute demo outline
 

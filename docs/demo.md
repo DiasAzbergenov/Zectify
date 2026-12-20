@@ -13,7 +13,9 @@
 
 For a faster same-device rehearsal select **Review on this device**. This reuses the exact in-memory files and is a local check only. Use [bank-performance.txt](../benchmarks/fixtures/bank-performance.txt) as a second input to show how “quickly” becomes an acceptance question.
 
-## Live evidence still needed
+## Live evidence collected after the recording
+
+See [the live testnet result](testnet-evidence.md). The recorded local rehearsal predates that run.
 
 After separate authorization and wallet setup, use the [sender and independent reviewer procedure](zcash-proof.md#live-testnet-run) with the browser files from the same audit. Use a previously confirmed testnet run if timing is tight and disclose when it was sent. Show a pending state only if observed. Recheck the recipient's current wallet view before claiming confirmation. If the wallet is unavailable, label the demo local. Never substitute a TXID, a faucet transfer, a payment invoice or a test fixture.
 

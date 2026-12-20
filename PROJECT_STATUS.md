@@ -7,10 +7,13 @@
 - python -m scripts.network_check both returned testnet height 4766442 from testnet.zec.rocks over verified TLS and matched the public Overpay listing for openai/gpt-5-mini. This is one server observation. It does not verify a wallet, account or order.
 - Video check for the separate demo file with closing card measured 175.23 seconds including audio. FFmpeg decoded the file without errors.
 
+## Live testnet evidence
+- [Confirmed run](docs/testnet-evidence.md): real sender broadcast, separate recipient wallet decryption, 2 confirmations observed, both altered bundles rejected. Two wallets were controlled by the same operator.
+
 ## Implemented but unverified against real wallets or operator accounts
-- Sender broadcast, independent decryption, recovery from a known TXID, merchant checkout, paid inference. Pending, mismatched and self-funded transaction cases are covered by simulated checks.
+- Independent human reviewer control, recovery from a known TXID, merchant checkout, paid inference. Pending, mismatched and self-funded transaction cases are covered by simulated checks.
 
 ## Partially implemented / blocked
-- The public repository is [DiasAzbergenov/Zectify](https://github.com/DiasAzbergenov/Zectify). No new wallets were created. Sender and reviewer RPC endpoints not configured. No paid calls, broadcast, deployed service or submitted form.
+- The public repository is [DiasAzbergenov/Zectify](https://github.com/DiasAzbergenov/Zectify). Two private temporary testnet wallets were created and used for the confirmed synthetic run. No mainnet sends, paid calls, deployed service or submitted form.
 - Production build warns about chunk size. Check rights to the original mesh and code. See DECISIONS.md.
 - Final production deployment test on loopback passed all 21 Playwright checks on desktop and emulated mobile, including both formerly failing onboarding cases.

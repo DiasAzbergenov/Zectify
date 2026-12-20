@@ -15,7 +15,7 @@ Zectify helps a bank, its contractor and a reviewer agree on the exact requireme
 | Inspect the registration instructions | CLI only, testnet only | No live send or wallet result is included. |
 | Check a pending or confirmed receipt | Simulated tests cover wrong memo, transaction mismatch, self-transfer and changing confirmation count | A real independent wallet must decrypt a matching incoming note and check the current chain. Never infer finality. |
 
-The memo makes it possible for a recipient to compare the locally computed commitment against a shielded record received independently of the file transfer. Files, reports and private verification material stay out of the memo. Registration requires a funded sender and a separate recipient, with explicit approval for each wallet operation. See [the protocol](zcash-proof.md) and [wallet setup](zecd/README.md).
+A live testnet rehearsal has since succeeded. See [the evidence](testnet-evidence.md). The memo makes it possible for a recipient to compare the locally computed commitment against a shielded record received independently of the file transfer. Files, reports and private verification material stay out of the memo. Registration requires a funded sender and a separate recipient, with explicit approval for each wallet operation. See [the protocol](zcash-proof.md) and [wallet setup](zecd/README.md).
 
 ## Attribution and redistribution
 

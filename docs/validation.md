@@ -23,8 +23,8 @@ The main gaps were Windows PDF failures, an offline word search that missed comm
 | Launcher and production bundle | Desktop 1440 × 900 and mobile 390 × 844. WebGL rendered on both. The real offline demo and all three tamper outcomes completed with no horizontal overflow on overview or proof. |
 | Local verification | Original accepted. Source substitution and JSON whitespace substitution rejected independently. |
 | Simulated wallet verification | Simulated success, rejection, expired and missing transactions, reorg, disabled memos, self-transfer and unavailable wallet covered. |
-| Pending live transaction | Not attempted. |
-| Independent live testnet memo | Not attempted. |
+| Live transaction | Broadcast and confirmed at block 4,766,605. |
+| Live testnet memo | Separate recipient wallet matched the incoming Ironwood memo, 2 confirmations observed, both tamper controls rejected. See [live record](testnet-evidence.md). |
 | Customer payment and Overpay | Test doubles only. No order, balance query, credit spend or live invoice was made. Both spend-limit refusal formats stop the audit. |
 
 The extra handoff test uploads two synthetic files, asks Copilot about the conflict, downloads the sources, report and opening, and calls the Python CLI on the browser's exact bytes. A new browser context loads the reviewer, goes offline, rejects reordered sources, accepts corrected order, then rejects both edits. No reviewer file upload or API call occurs. The underlying Python v1 implementation and reference wire file match the original checkout byte for byte.

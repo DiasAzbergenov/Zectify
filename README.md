@@ -16,7 +16,7 @@ Prefer a terminal? After installing the Python dependencies, run `python -m scri
 | --- | --- |
 | [Local proof and production UI](PROJECT_STATUS.md) | 199 Python tests passed, 3 Windows-only tests skipped. All 67 frontend unit tests and 21 production browser checks passed. |
 | [Public network probes](#9-reproduce-the-public-network-checks) | A Zcash testnet server reported height 4,766,442 during testing. The Overpay catalog listed the requested model. |
-| [Shielded memo verification](docs/zcash-proof.md) | Wallet responses were simulated. Live registration, independent decryption and confirmation remain unverified. No paid inference was performed. |
+| [Live shielded memo verification](docs/testnet-evidence.md) | Confirmed on Zcash testnet at height 4,766,605; a separate recipient wallet decrypted the matching Ironwood memo (2 confirmations observed). Both tamper cases rejected. [View transaction](https://testnet.zecblock.com/tx/f4c31e86246f266da65ff480e9ac95926fd8c3db13b472b97321d91854beb7de). |
 
 [Judge script](docs/demo.md) · [Architecture](docs/architecture.md) · [Zcash protocol](docs/zcash-proof.md) · [Optional Overpay service](docs/overpay.md) · [Validation record](docs/validation.md)
 
@@ -97,7 +97,7 @@ For browser checks install Playwright Chromium or set `SPECGUARD_BROWSER=chrome`
 
 ## 7. Project Limitations
 
-- Live testnet registration, independent wallet decryption, an Overpay order and a real testnet checkout have not been attempted. The wallet and provider tests use doubles.
+- The live testnet run succeeded with two separately initialized wallets controlled by one operator; an independently operated reviewer and recovery from an unknown send have not been exercised live. Paid Overpay orders and merchant checkout remain unverified. Automated wallet and provider tests use doubles.
 - The offline engine uses deterministic checks and source retrieval. Semantic roles and the critic require explicit live consent. All findings still require human review.
 - Windows PDF parsing now uses a resource-limited subprocess. Its user account retains normal OS permissions. Use text-based PDFs or supply a transcription.
 - Preserve the exact export and nonce. Re-exporting or converting line endings can invalidate a match. After an uncertain send, reconcile the existing receipt with wallet history before any retry.
