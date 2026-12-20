@@ -4,7 +4,19 @@
 
 Which version of a technical specification did the auditor actually review? Zectify binds the ordered source files and their exact audit export to one randomized commitment. A reviewer can check the files privately and compare the commitment with a shielded memo in their own Zcash testnet wallet.
 
-**Current evidence** — Browser and CLI local checks pass, including equal-length one-byte substitutions. Automated tests simulate the wallet responses. A live testnet TXID, confirmation and independent wallet decryption are still outstanding.
+### Try the proof in 60 seconds after setup
+
+1. [Install and start Zectify](#4-installation), then choose **Run demo audit**. Find the conflicting 80,000 and 50,000 KZT limits in the [sample contract requirements](benchmarks/fixtures/bank-audit.md).
+2. Choose **Create commitment**, then confirm in **Proof**. The original files should show **Verified locally**.
+3. Choose **Change one byte**. Both altered copies should fail verification, even though each file keeps its original size.
+
+Prefer a terminal? After installing the Python dependencies, run `python -m scripts.proof_demo` from the repository root. Exit code 0 means the original passed and both altered copies failed. The rehearsal runs offline without keys or funds.
+
+| What we checked | Result |
+| --- | --- |
+| [Local proof and production UI](PROJECT_STATUS.md) | 199 Python tests passed, 3 Windows-only tests skipped. All 67 frontend unit tests and 21 production browser checks passed. |
+| [Public network probes](#9-reproduce-the-public-network-checks) | A Zcash testnet server reported height 4,766,442 during testing. The Overpay catalog listed the requested model. |
+| [Shielded memo verification](docs/zcash-proof.md) | Wallet responses were simulated. Live registration, independent decryption and confirmation remain unverified. No paid inference was performed. |
 
 [Judge script](docs/demo.md) · [Architecture](docs/architecture.md) · [Zcash protocol](docs/zcash-proof.md) · [Optional Overpay service](docs/overpay.md) · [Validation record](docs/validation.md)
 
@@ -33,7 +45,14 @@ The browser review hashes selected files locally. The optional reviewer endpoint
 
 ## 4. Installation
 
-Use Python 3.12, Node.js 22.23 or 24 and npm. Run these commands from the repository root in Bash.
+Use Python 3.12, Node.js 22.23 or 24 and npm. To get the source in Bash, run the following commands. For a submission review, check out the commit selected in the entry form before installing dependencies.
+
+```bash
+git clone https://github.com/DiasAzbergenov/Zectify.git
+cd Zectify
+```
+
+Install from the repository root.
 
 ```bash
 python3.12 -m venv .venv

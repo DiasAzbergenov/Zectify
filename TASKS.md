@@ -1,6 +1,6 @@
 # Remaining tasks
 ## P0
-- Confirm rights to distribute the inherited work and give judges access to the selected GitHub commit with owner approval.
+- Confirm inherited asset rights and use the full GitHub main commit SHA selected for the judges.
 - With separately approved and synced sender and independent reviewer testnet wallets, perform one authorized registration and verify the incoming memo. Until then retain the demo disclosure. Do not retry an uncertain broadcast.
 - Owner reviews video and submits it and the form before cutoff if eligible.
 ## P1

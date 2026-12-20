@@ -11,6 +11,6 @@
 - Sender broadcast, independent decryption, recovery from a known TXID, merchant checkout, paid inference. Pending, mismatched and self-funded transaction cases are covered by simulated checks.
 
 ## Partially implemented / blocked
-- Submission preparation awaits owner approval of distribution and GitHub access. No new wallets or remote repositories created. Sender and reviewer RPC endpoints not configured. No paid calls, broadcast, deployed service or submitted form.
+- The public repository is [DiasAzbergenov/Zectify](https://github.com/DiasAzbergenov/Zectify). No new wallets were created. Sender and reviewer RPC endpoints not configured. No paid calls, broadcast, deployed service or submitted form.
 - Production build warns about chunk size. Check rights to the original mesh and code. See DECISIONS.md.
 - Final production deployment test on loopback passed all 21 Playwright checks on desktop and emulated mobile, including both formerly failing onboarding cases.
