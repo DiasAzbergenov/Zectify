@@ -33,7 +33,7 @@ Prefer a terminal? After installing the Python dependencies, run `python -m scri
 
 A bank gives a contractor a requirements document and an audit report. The report flags an impossible limit of at least 80,000 and at most 50,000 tenge. If someone silently changes the specification after review, a valid-looking PDF or JSON report can refer to the wrong version. Our demo lets a reviewer catch a change to either file, including an edit that leaves parsed JSON unchanged.
 
-**Prior work.** Zectify I at `4d483275b95d9a771500a327fc71068b3050ea77` supplied the parser, evidence-based audit engine, offline checks, original reporting, web workspace and earlier mascot. The current [Dias guide](docs/dias.md) defines the shared 3D character. The project uses the existing dependency licenses. The reference assets are not required to run the demo.
+**Prior work.** Zectify at `4d483275b95d9a771500a327fc71068b3050ea77` supplied the parser, evidence-based audit engine, offline checks, original reporting, web workspace and earlier mascot. The current [Dias guide](docs/dias.md) defines the shared 3D character. The project uses the existing dependency licenses. The reference assets are not required to run the demo.
 
 **Proof work.** The project adds the v1 commitment protocol, opening and receipt files, testnet-only zecd adapter, explicit registration, independent memo checks, browser export and review, one-byte controls and regression tests. OpenAI Codex assisted substantially with design, code, tests, documentation and demo preparation. The testnet work is a separate extension of the original engine.
 
