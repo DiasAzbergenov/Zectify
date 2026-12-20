@@ -1,4 +1,4 @@
-"""SpecGuard command line."""
+"""Zectify command line (stable specguard package)."""
 
 from __future__ import annotations
 

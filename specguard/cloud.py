@@ -17,6 +17,7 @@ from .api import app as api
 from .api import health
 from .api import lifespan as api_lifespan
 from .demo import demo_router
+from .settings import live_enabled
 
 logger = logging.getLogger(__name__)
 WRITE_METHODS = {"POST", "DELETE", "PUT", "PATCH"}
@@ -96,8 +97,10 @@ def create_app(frontend_dir: str | Path | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app):
-        if os.environ.get("SPECGUARD_LIVE") == "1":
-            raise RuntimeError("The public cloud entry point requires SPECGUARD_LIVE=0.")
+        if live_enabled():
+            raise RuntimeError(
+                "The public cloud entry point requires ZECTIFY_LIVE=0 (legacy: requires SPECGUARD_LIVE=0)."
+            )
         if not (dist / "index.html").is_file() or not (dist / "assets").is_dir():
             raise RuntimeError("Compile the frontend before starting the cloud entry point.")
         async with api_lifespan(api):

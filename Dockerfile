@@ -15,7 +15,7 @@ RUN python -m pip install --no-cache-dir -c requirements.lock.txt setuptools whe
 
 FROM python:3.12-slim-bookworm
 WORKDIR /app
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SPECGUARD_LIVE=0 PORT=8080
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ZECTIFY_LIVE=0 SPECGUARD_LIVE=0 ZECTIFY_LOCAL_REVIEW=0 SPECGUARD_LOCAL_REVIEW=0 PORT=8080
 RUN groupadd --gid 10001 specguard && useradd --uid 10001 --gid 10001 --create-home specguard
 COPY --from=python-build /wheels /wheels
 RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels specguard-ai && rm -r /wheels

@@ -24,6 +24,7 @@ from .provider import (
     setting,
     usage_from,
 )
+from .settings import live_enabled
 
 ORDERS = "https://overpay.com/api/v1/orders"
 LISTING = "7d695e95-6c9c-5a26-a685-57fec7f8bfad"
@@ -98,7 +99,7 @@ def _paid(response):
 
 class Overpay:
     def __init__(self, live=False):
-        if live is not True or os.getenv("SPECGUARD_LIVE") != "1":
+        if live is not True or not live_enabled():
             raise IntelligenceError("live_processing_disabled")
         self._token = os.getenv("OVERPAY_API_KEY", "").strip()
         if not self._token:

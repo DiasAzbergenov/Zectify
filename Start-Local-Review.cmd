@@ -3,7 +3,9 @@ setlocal
 set "OVERPAY_API_KEY="
 set "DEEPSEEK_API_KEY="
 cd /d "%~dp0" || exit /b 1
+set "ZECTIFY_LIVE=0"
 set "SPECGUARD_LIVE=0"
+set "ZECTIFY_LOCAL_REVIEW=0"
 set "SPECGUARD_LOCAL_REVIEW=0"
 set "SPECGUARD_FRONTEND_DIR=%CD%\frontend\dist"
 set "PYTHONDONTWRITEBYTECODE=1"

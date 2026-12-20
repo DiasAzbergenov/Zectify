@@ -30,11 +30,13 @@ def ticket(api):
     return {"Authorization": "Bearer " + response.json()["token"]}
 
 
-def test_local_memo_check_is_opt_in_and_requires_origin_and_session(monkeypatch):
+@pytest.mark.parametrize("flag", ["SPECGUARD_LOCAL_REVIEW", "ZECTIFY_LOCAL_REVIEW"])
+def test_local_memo_check_is_opt_in_and_requires_origin_and_session(monkeypatch, flag):
     from specguard import proof
 
     origin = "http://127.0.0.1:8173"
     monkeypatch.delenv("SPECGUARD_LOCAL_REVIEW", raising=False)
+    monkeypatch.delenv("ZECTIFY_LOCAL_REVIEW", raising=False)
     query = {"txid": "a" * 64, "commitment": "b" * 64}
     calls = []
 
@@ -47,7 +49,7 @@ def test_local_memo_check_is_opt_in_and_requires_origin_and_session(monkeypatch)
         headers = {**ticket(client), "Origin": origin}
         path = "/proof/confirm"
         assert client.post(path, json=query, headers=headers).status_code == 403
-        monkeypatch.setenv("SPECGUARD_LOCAL_REVIEW", "1")
+        monkeypatch.setenv(flag, "1")
         assert client.post(path, json=query).status_code in (401, 403)
         foreign = {**headers, "Origin": "http://example.org"}
         assert client.post(path, json=query, headers=foreign).status_code == 403

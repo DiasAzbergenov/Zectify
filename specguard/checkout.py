@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __main__ as audit
 from .proof import ProofError, RpcError, SyncPending, Wallet, read_bounded
+from .settings import live_enabled
 
 PRICE_TAZ = 0.001
 INVOICES = Path.home() / ".specguard" / "testnet-invoices"
@@ -100,7 +101,7 @@ def main(argv=None):
             if not (
                 args.consent
                 and args.approve_spend
-                and os.getenv("SPECGUARD_LIVE") == "1"
+                and live_enabled()
                 and os.getenv("SPECGUARD_PROVIDER") == "overpay"
             ):
                 raise ProofError("Fulfillment needs enabled Overpay, customer consent and spending approval.")

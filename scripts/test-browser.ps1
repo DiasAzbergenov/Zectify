@@ -1,7 +1,9 @@
 # Run in a fresh PowerShell process from the checkout, e.g. pwsh -File scripts/test-browser.ps1
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+$env:ZECTIFY_LIVE = '0'
 $env:SPECGUARD_LIVE = '0'
+$env:ZECTIFY_LOCAL_REVIEW = '0'
 $env:SPECGUARD_LOCAL_REVIEW = '0'
 $env:OVERPAY_API_KEY = $null
 $env:DEEPSEEK_API_KEY = $null

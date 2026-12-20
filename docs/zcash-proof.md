@@ -4,7 +4,7 @@
 
 An auditor exports a JSON report from Zectify. The reviewer gets the source files, report and receipt privately. They check the exact bytes against a commitment in an incoming shielded memo using their own wallet.
 
-**Evidence so far.** The offline audit, local browser and CLI byte checks and simulated wallet tests pass on Windows. A real broadcast, TXID, confirmation and independent decryption are still outstanding.
+**Evidence so far.** The offline audit, local browser and CLI byte checks and simulated wallet tests passed. The [live testnet run](testnet-evidence.md) confirmed the matching Ironwood memo in a separately initialized recipient wallet. Both wallets were controlled by one operator.
 
 ## Browser workflow
 
@@ -12,7 +12,7 @@ Build with `npm run build` in `frontend`. From the repository root with the Pyth
 
 After an audit, select **Proof → Create commitment**. Download the exact source files, audit.json and opening.json. The browser export has its own bytes. Keep it with its matching opening. Register explicitly with the sender CLI as below. To reuse a previous CLI bundle, open **Verify** and select the original files, report and matching opening or receipt instead.
 
-The reviewer can check bytes locally without a wallet. A receipt containing a TXID stays pending until the reviewer explicitly checks the incoming memo. On the reviewer's own Linux machine only, set the verifier URL and cookie from the setup guide, then `export SPECGUARD_LOCAL_REVIEW=1` before starting the above loopback server. Use **Verify with zecd**. Only the TXID and recomputed commitment go to the local session-authenticated endpoint. It uses the same incoming memo and confirmation checks as the CLI. Keep this option disabled on shared servers. The UI exposes no spending endpoint.
+The reviewer can check bytes locally without a wallet. A receipt containing a TXID stays pending until the reviewer explicitly checks the incoming memo. On the reviewer's own Linux machine only, set the verifier URL and cookie from the setup guide, then `export ZECTIFY_LOCAL_REVIEW=1` before starting the above loopback server. Use **Verify with zecd**. Only the TXID and recomputed commitment go to the local session-authenticated endpoint. It uses the same incoming memo and confirmation checks as the CLI. Keep this option disabled on shared servers. The UI exposes no spending endpoint.
 
 ## Local rehearsal
 

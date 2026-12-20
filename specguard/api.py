@@ -1,7 +1,6 @@
 """Session-scoped local REST API. Start one Uvicorn worker."""
 
 import asyncio
-import os
 from contextlib import asynccontextmanager
 from typing import Annotated
 
@@ -29,6 +28,7 @@ from .http_models import (
     SessionTicket,
 )
 from .models import AuditResult, DocumentMetadata, Finding, Requirement, SourceBlock
+from .settings import local_review_enabled
 
 
 @asynccontextmanager
@@ -97,7 +97,7 @@ def confirm_proof(req: MemoQuery, request: Request, s: Session) -> MemoStatus:
     from .proof import ProofError, RpcError, SyncPending, confirm_memo
 
     if (
-        os.getenv("SPECGUARD_LOCAL_REVIEW") != "1"
+        not local_review_enabled()
         or not request.client
         or request.client.host not in {"127.0.0.1", "::1"}
         or request.url.hostname not in {"localhost", "127.0.0.1", "::1"}

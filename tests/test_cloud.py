@@ -45,10 +45,13 @@ def test_cloud_serves_workspace_and_compiled_assets(client):
         assert client.get(path, headers={"Accept": "text/html"}).status_code == 404
 
 
-def test_cloud_provider_disabled_even_when_key_is_present(dist, monkeypatch):
+@pytest.mark.parametrize("flag", ["SPECGUARD_LIVE", "ZECTIFY_LIVE"])
+def test_cloud_provider_disabled_even_when_key_is_present(dist, monkeypatch, flag):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "synthetic-key")
-    monkeypatch.setenv("SPECGUARD_LIVE", "1")
-    with pytest.raises(RuntimeError, match="requires SPECGUARD_LIVE=0"), TestClient(create_app(dist)):
+    monkeypatch.delenv("SPECGUARD_LIVE", raising=False)
+    monkeypatch.delenv("ZECTIFY_LIVE", raising=False)
+    monkeypatch.setenv(flag, "1")
+    with pytest.raises(RuntimeError, match="requires ZECTIFY_LIVE=0"), TestClient(create_app(dist)):
         pass
 
 

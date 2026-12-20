@@ -14,6 +14,7 @@ from fastapi import HTTPException
 from .http_models import Attachment, AuditStatus, Event, SessionTicket
 from .ingest import DocumentError, ingest_document
 from .models import AuditResult, DocumentMetadata, SourceDocument
+from .settings import live_enabled
 
 TTL = 3600
 lock = threading.RLock()
@@ -63,7 +64,7 @@ class Sessions:
             return SessionTicket(
                 token=token,
                 ttl_seconds=TTL,
-                live_provider=provider if os.getenv("SPECGUARD_LIVE") == "1" else None,
+                live_provider=provider if live_enabled() else None,
             )
 
     def authenticate(self, token):
@@ -140,7 +141,7 @@ def provider_for(mode, consent):
         return None
     if mode != "live" or consent is not True:
         raise HTTPException(400, "External processing requires explicit consent.")
-    if os.getenv("SPECGUARD_LIVE") != "1":
+    if not live_enabled():
         raise HTTPException(503, "The server is not configured for external analysis.")
     from .intelligence import Intelligence, IntelligenceError, provider_selection
 

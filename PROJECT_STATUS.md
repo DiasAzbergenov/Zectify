@@ -1,6 +1,7 @@
 # SAMRUK release evidence | 20 December 2026
 
 ## Completed and verified
+- Branding update: 221 Python tests passed and 3 Windows-only checks skipped; 67 frontend unit tests, TypeScript check and production build passed. Both configuration aliases and fail-closed conflicts are covered. Offline proof rehearsal accepted the original and rejected both edits. The commitment implementation, reference wire format and generated contracts are unchanged.
 - Installed pinned requirements in an isolated Python 3.12 environment, plus optional network probe packages. pip check passed. python -m pytest -q -rs ran 199 passing tests and skipped three Windows-only Job Object tests on Linux. One FastAPI test client deprecation warning. Ruff passed. Regenerated contracts had no content diff.
 - python -m scripts.proof_demo accepted the original bundle and rejected both one-byte changes. The 52 targeted wallet, checkout, Overpay and diagnostics tests are included in the backend count. Wallet and paid order tests use doubles.
 - npm ci, npm run build and npm test under frontend completed with 67 unit tests passing. The original UI development flow passed 45 browser tests using a Chromium executable override for this Linux runner. The production check initially found that users could select a disabled provider. Production builds now default to offline UI.

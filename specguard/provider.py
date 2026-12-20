@@ -14,6 +14,8 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from .settings import live_enabled
+
 
 class IntelligenceError(ValueError):
     """Fixed safe error code. Never contains payloads, HTTP bodies or credentials."""
@@ -222,7 +224,7 @@ def request_json(request, deadline):
 
 class DeepSeek:
     def __init__(self, live=False):
-        if live is not True or os.environ.get("SPECGUARD_LIVE") != "1":
+        if live is not True or not live_enabled():
             raise IntelligenceError("live_processing_disabled")
         self._key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         if not self._key:

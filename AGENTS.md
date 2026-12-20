@@ -1,6 +1,6 @@
-# SpecGuard Proof engineering rules
+# Zectify engineering rules
 
-SpecGuard Proof proves that an ordered source bundle and its exact audit JSON
+Zectify proves that an ordered source bundle and its exact audit JSON
 were the files registered for review. It is a testnet-only Zcash extension of
 an evidence-grounded requirements-audit workspace. The integrity claim is
 narrow: byte-level bundle consistency and, after an independent wallet check,
@@ -39,7 +39,7 @@ verified.
   `txid` and commitment to the loopback reviewer endpoint. It must never gain a
   spending endpoint or send source bytes, report bytes, nonce, opening, or
   wallet credentials to a server.
-- Keep `SPECGUARD_LIVE=0` unless an owner separately authorizes paid inference.
+- Keep `ZECTIFY_LIVE=0` (or the legacy `SPECGUARD_LIVE=0`) unless an owner separately authorizes paid inference.
   Never spend provider credits to debug, demo, test, or improve a UI.
 - Validate session ownership before expensive reads. Bound file size, parsing,
   text extraction, context, memory, queueing, timeout and retained state.
@@ -50,7 +50,7 @@ verified.
 
 ## Professional frontend rules
 
-- Preserve the approved SpecGuard visual system and existing mascot. Improve
+- Preserve the approved Zectify visual system and existing mascot. Improve
   hierarchy, spacing, responsive layout, states, and accessibility without
   replacing the product identity with a generic dashboard.
 - Test desktop and mobile in a real browser. No horizontal overflow, clipped
