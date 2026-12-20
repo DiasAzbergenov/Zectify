@@ -1,0 +1,17 @@
+# A separate testnet daemon with a separate cookie. No spending RPCs.
+network = "test"
+default_wallet = "reviewer"
+
+[backend]
+server = "zecrocks"
+
+[rpc]
+bind = "127.0.0.1"
+port = 18233
+allowed_methods = ["getblockchaininfo", "getwalletinfo", "getnewaddress", "gettransaction"]
+
+[health]
+enabled = false
+
+[sync]
+fetch_memos = true

@@ -1,0 +1,23 @@
+# Testnet demo only. Pass a private --datadir outside the checkout.
+network = "test"
+default_wallet = "sender"
+
+[backend]
+server = "zecrocks"
+
+[rpc]
+bind = "127.0.0.1"
+port = 18232
+allowed_methods = [
+    "getblockchaininfo", "getwalletinfo", "getnewaddress", "getaddressinfo",
+    "z_sendmany", "z_getoperationstatus", "listtransactions", "gettransaction",
+]
+
+[health]
+enabled = false
+
+[sync]
+fetch_memos = true
+
+[spend]
+privacy_policy = "FullPrivacy"

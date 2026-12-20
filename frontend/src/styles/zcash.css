@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --shadow-card: 0 1px 2px #3e301208, 0 6px 16px #3e301205;
+  --amber: #f7b524;
+}
+input { accent-color: #a76a00; }
+:focus-visible { outline: 3px solid #965d04; outline-offset: 3px; }
+.logo-mark { padding: 3px; background: #252522; border-radius: 9px; height: 32px; width: 32px; filter: none; }
+.team-name, .eyebrow { font: 12px var(--font-mono); letter-spacing: .12em; color: var(--primary); }
+.eyebrow { display: flex; align-items: center; gap: 8px; text-transform: uppercase; margin-bottom: 15px; }
+.pf-network, .pf-caption { font-family: var(--font-mono); }
+.pf-network { border-color: #ebd8a9; }
+.sidebar { overflow-y: auto; }
+.main { align-items: center; }
+.topbar { padding-bottom: 16px; }
+.btn-secondary { color: var(--text); }
+.btn-primary:disabled { background: #ebe9e1; color: #696962; }
+.btn-primary:disabled svg { color: inherit; }
+.sidebar .nav-item { min-height: 44px; }
+.card { min-width: 0; }
+.pf-hero { background: linear-gradient(100deg,white 45%, var(--tint)); }
+.pf-emblem { background: #ffca55; box-shadow: 0 0 0 12px #d5931721; }
+.proof-page[data-status=failed], .proof-page[data-status=rejected] { --accent: var(--text-bad); --tint: var(--critical-bg); }
+.proof-page[data-status=failed] .pf-emblem, .proof-page[data-status=rejected] .pf-emblem { background: #ffccc6; }
+.proof-page[data-status=confirmed] .pf-emblem { background: #98e5bf; }
+.pf-checks, .pf-order { list-style: none; padding: 0; display: flex; gap: 5px 15px; margin: 12px 0 0; flex-wrap: wrap; }
+.pf-checks li, .pf-order li { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.pf-checks li { color: var(--text-ok); }
+.pf-order li { width: 100%; justify-content: space-between; }
+.pf-order li button { flex: none; }
+.pf-file > div, .pf-hash code, .pf-input { min-width: 0; }
+.pf-panel .pf-file { background: #fbfaf7; }
+.pf-file strong { overflow-wrap: anywhere; }
+.pf-file .icon-btn { border: 1px solid var(--border); background: white; }
+.landing { flex-direction: column; }
+.landing .sidebar {
+  flex-direction: row; align-items: center; border: none; border-bottom: 1px solid var(--border);
+  padding: 0 max(4%, (100% - 1140px)/2); gap: 22px; width: 100%; height: 76px; background: #fffefa;
+  overflow: visible; flex-wrap: nowrap;
+}
+.landing .logo { padding: 0; font-size: 21px; white-space: nowrap; }
+.landing .team-name { border-left: 1px solid var(--border-strong); padding-left: 22px; color: var(--muted); }
+.landing .sidebar .pf-network { margin-left: auto; background: transparent; border: 0; font: 500 13px var(--font-body); color: var(--secondary); padding: 0; }
+.landing .nav, .landing .topbar, .landing .dock-status, .landing .dock-hint,
+.landing .dock::before, .landing .dock-trigger::after { display: none; }
+.landing .dock { display: flex; margin: 0; align-items: center; gap: 8px; padding: 0; }
+.landing .motion-toggle { order: -1; margin: 0 6px 0 0; }
+.landing .dock-open { display: inline-flex; }
+.landing .dock-trigger { width: 48px; padding: 0; }
+.landing .dock-trigger .zec-mascot { width: 46px; }
+.landing .content { max-width: 1140px; width: 92%; padding: 0 0 42px; gap: 0; }
+.landing .hero { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); min-height: 0; padding: clamp(32px,5vh,66px) 0; gap: 18px; }
+.hero .intro { display: block; min-width: 0; }
+.hero h1 { font-size: clamp(42px,4.65vw,68px); letter-spacing: -.057em; line-height: 1.06; }
+.hero h1 .ai { color: #ad6b00; }
+.hero .lead { font-size: clamp(15px,1.2vw,17px); margin: 18px 0 23px; max-width: 510px; }
+.proof-actions, .demo-link, .demo-link button, .setup-heading, .setup-heading span, .ask-label { display: flex; align-items: center; gap: 12px; }
+.proof-actions .btn { min-height: 46px; padding: 10px 22px; }
+.demo-link { margin-top: 18px; font-size: 12px; color: var(--secondary); }
+.demo-link button { font-weight: 600; gap: 5px; font-size: 13px; text-decoration: none; }
+.demo-link span { padding-left: 12px; border-left: 1px solid var(--border-strong); }
+.spec-stage { display: grid; place-items: center; align-self: stretch; isolation: isolate; }
+.spec-stage::before {
+  content: ''; position: absolute; inset: -5%; z-index: -2;
+  background: radial-gradient(#bc9b585c 1px,transparent 1.35px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse, black 30%, transparent 72%);
+}
+.guide, .guide::after, .guide::before { position: absolute; border: 1px solid #d2a43f4a; border-radius: 50%; }
+.guide { width: min(64%,315px); aspect-ratio: 1; background: #fff2cf77; z-index: -1; }
+.guide::before { content: ''; inset: -11%; border-style: dashed; }
+.guide::after { content: ''; inset: 10%; background: #ffe9ad5c; }
+.hero-spec { display: grid; justify-items: center; border: 0; background: transparent; width: min(73%,342px); padding: 0; position: relative; }
+.hero-spec .zec-mascot { filter: drop-shadow(0 17px 14px #70430024); }
+.hero-spec .ask-label { gap: 7px; background: white; font-size: 13px; font-weight: 600; border: 1px solid var(--border); padding: 8px 14px; border-radius: 30px; box-shadow: 0 4px 12px #5f410d10; margin-top: -14px; z-index: 1; }
+.hero-spec:hover .ask-label { border-color: var(--amber); }
+.setup-panel { padding: 26px 30px 28px; border-radius: 20px; box-shadow: 0 10px 38px #68460008; }
+.setup-heading { justify-content: space-between; margin-bottom: 21px; }
+.setup-heading h2 { font-size: 22px; letter-spacing: -.035em; }
+.setup-heading span { gap: 7px; color: var(--secondary); font-size: 12px; }
+.setup-heading svg { color: var(--primary); flex: none; }
+.upload-card { align-items: stretch; }
+.upload-card .dropzone { min-height: 185px; gap: 8px; padding: 20px 12px; background: #fdfcf8; border: 1.5px dashed #ceba91; }
+.upload-card .dropzone.over { background: #fff1c7; border-color: #966000; }
+.cloud { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #ffefc6; }
+.mode-option { min-width: 0; }
+.mode-option input { flex: none; margin-left: 0; }
+.mode-option:has(input:checked) { border-color: #dea42c; box-shadow: none; background: #fffaec; }
+@media(max-width: 960px) {
+  .landing .sidebar { gap: 13px; }
+  .landing .motion-toggle { display: none; }
+  .proof-actions .btn { padding-inline: 12px; }
+  .landing .hero { grid-template-columns: 1.35fr 1fr; }
+}
+@media(max-width: 760px) {
+  .landing .sidebar { height: 64px; gap: 6px; }
+  .landing .logo { font-size: 17px; gap: 6px; }
+  .landing .team-name, .landing .sidebar .pf-network { display: none; }
+  .landing .dock { margin-left: auto; gap: 3px; }
+  .landing .dock-open { font-size: 12px; padding-inline: 8px; }
+  .landing .dock-trigger, .landing .dock-trigger .zec-mascot { width: 44px; }
+  .landing .hero { display: block; padding: 30px 0 20px; }
+  .hero h1 { font-size: clamp(31px, 8vw, 42px); }
+  .hero .lead { margin: 15px 0 18px; font-size: 15px; }
+  .spec-stage { display: none; }
+  .landing .hero .eyebrow { font-size: 11px; }
+  .proof-actions { gap: 8px; flex-wrap: wrap; }
+  .proof-actions .btn { flex: 1; font-size: 13px; gap: 6px; padding-inline: 9px; }
+  .demo-link { margin-top: 10px; }
+  .setup-panel { padding: 17px; }
+  .setup-heading { align-items: flex-start; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .upload-card { gap: 15px; grid-template-columns: minmax(0,1fr); }
+  .upload-card .dropzone { min-height: 155px; }
+  .mode-option { padding: 10px 7px; font-size: 13px; gap: 4px; }
+  .mode-option .small { font-size: 11.5px; overflow-wrap: anywhere; }
+  .main { flex: 1 0 auto; overflow: visible; }
+  .shell { min-height: 100dvh; height: auto; }
+  .sidebar { overflow: visible; }
+  .hero-spec { width: 120px; }
+  .content { overflow-wrap: anywhere; }
+  .proof-page .btn { white-space: normal; }
+  .pf-switch button { min-height: 44px; }
+  .pf-row h1 { font-size: 23px; }
+  .team-name { display: none; }
+}

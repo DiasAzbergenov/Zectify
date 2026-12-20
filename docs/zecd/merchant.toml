@@ -1,0 +1,17 @@
+# Dedicated testnet service role. No spending or address creation via this connection.
+network = "test"
+default_wallet = "merchant"
+
+[backend]
+server = "zecrocks"
+
+[rpc]
+bind = "127.0.0.1"
+port = 18234
+allowed_methods = ["getblockchaininfo", "getwalletinfo", "gettransaction"]
+
+[health]
+enabled = false
+
+[sync]
+fetch_memos = true

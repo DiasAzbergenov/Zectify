@@ -1,0 +1,2 @@
+RK-301: The service must send the confirmation quickly.
+RK-302: The receipt must be visible within 3 seconds.
